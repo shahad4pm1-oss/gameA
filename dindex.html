@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مهمة عبد الرحمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرح، كرتوني، يحمّس الزوار في ركن توعوي
+   IDEA: شركة كرتونية بغرف ملوّنة، وعبد الرحمن محقق النزاهة
+   PICTURE: الخريطة نفسها بأسلوب الملصقات (حدود سميكة وظلال مزاحة)
+   COLOUR/TYPE: كريمي مشمس + كحلي + مرجاني + فيروزي / Baloo Bhaijaan 2 + Tajawal
+   LAYOUT: شريط علوي بالنقاط، الخريطة، لوحة تحكم كبيرة */
+:root{color-scheme:light dark;--bg:light-dark(#fff4d6,#151a33);--ink:light-dark(#1d2340,#f4f1ff);--line:#1d2340;--coral:#ff6b5b;--teal:#14b3a3;--sun:#ffc531;--sky:#5bc0f8;--card:light-dark(#fffdf6,#20274a);--mut:light-dark(#555c7a,#b8bce0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.5px,transparent 1.6px);background-size:22px 22px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.fun{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:900px;margin:auto;padding:16px 14px 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.badge{width:52px;height:52px;border-radius:16px;background:var(--sun);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);display:grid;place-items:center;font-size:28px;transform:rotate(-6deg)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:800}
+h1 span{color:var(--coral)}
+.sub{margin:2px 0 0;color:var(--mut);font-size:15px}
+.hud{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--card);border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);border-radius:14px;padding:4px 12px;font-weight:800;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.pill.pop{animation:pp .35s}
+@keyframes pp{50%{transform:scale(1.18) rotate(-3deg)}}
+.snd{background:var(--sky);color:#1d2340;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);border-radius:14px;width:44px;height:44px;font-size:18px}
+.meter{max-width:900px;margin:0 auto;padding:0 14px 12px}
+.bar{height:16px;border:3px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--teal) 0 12px,#2cc9b8 12px 24px);transition:width .5s cubic-bezier(.3,1.6,.5,1)}
+.meter small{display:flex;justify-content:space-between;color:var(--mut);font-weight:700;margin-top:3px}
+</style>
+<header class="top">
+  <div class="logo"><div class="badge">🕵️</div><div><h1 class="fun">مهمة <span>عبد الرحمن</span></h1><p class="sub">محقق النزاهة في شركة «الأفق» — اكتشف صور الفساد المخفية!</p></div></div>
+  <div class="hud">
+    <span class="pill fun" id="pf">🔍 <b id="found">0</b>/<b id="total">9</b></span>
+    <span class="pill fun" id="ps">⭐ <b id="score">0</b></span>
+    <span class="pill fun">🔥 <b id="streak">0</b></span>
+    <span class="pill fun">⏱️ <b id="time">0:00</b></span>
+    <button class="snd" id="snd" aria-label="الصوت">🔊</button>
+  </div>
+</header>
+<div class="meter"><div class="bar"><i id="bar"></i></div><small><span>مؤشر نزاهة الشركة</span><span id="pct">0%</span></small></div>
+
+<style>
+.wrap{max-width:900px;margin:auto;padding:0 10px}
+.board{direction:ltr;position:relative;width:100%;aspect-ratio:13/9;border-radius:22px;overflow:hidden;border:4px solid var(--line);box-shadow:7px 7px 0 var(--line);
+ --w1:light-dark(#f2d9a8,#3a3150);--w2:light-dark(#ecd09a,#342b48);
+ background:repeating-linear-gradient(90deg,transparent 0 calc(100%/13*2 - 2px),light-dark(#d9b87a55,#0003) 0 calc(100%/13*2)),repeating-linear-gradient(var(--w1) 0 calc(100%/18),var(--w2) 0 calc(100%/9))}
+.wall{position:absolute;inset:0 0 auto;height:calc(100%/9*.55);background:light-dark(#7fc9e8,#24315f);border-bottom:4px solid var(--line)}
+.wall i{position:absolute;top:18%;height:52%;width:calc(100%/13*1.3);background:light-dark(#dff5ff,#3e5291);border:3px solid var(--line);border-radius:8px}
+.rug{position:absolute;border-radius:50%;background:radial-gradient(light-dark(#ff8f7f,#7a3b55) 0 55%,light-dark(#ffb4a8,#5e3550) 56% 62%,light-dark(#ff8f7f,#7a3b55) 63%);opacity:.55}
+.t{position:absolute;width:calc(100%/13);height:calc(100%/9);display:grid;place-items:center;text-align:center}
+.st::before{content:"";position:absolute;bottom:12%;width:60%;height:16%;border-radius:50%;background:#1d234040;filter:blur(1px)}
+.st .ic{position:relative;font-size:clamp(20px,4.4vw,42px);line-height:1;transition:transform .2s;filter:drop-shadow(2px 2px 0 #1d234055)}
+.st:not(.done) .ic::after{content:"";position:absolute;inset:-22%;border-radius:50%;border:3px solid var(--coral);opacity:0;animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.st .lb{position:absolute;bottom:-4px;font:700 clamp(7px,1.35vw,11px)/1.2 "Baloo Bhaijaan 2";background:var(--line);color:#fff;padding:1px 6px;border-radius:7px;white-space:nowrap;direction:rtl;z-index:1}
+.st::after{content:"!";position:absolute;top:-2%;right:2%;width:clamp(15px,2.6vw,24px);height:clamp(15px,2.6vw,24px);border-radius:50%;background:var(--coral);color:#fff;border:2px solid var(--line);font:800 clamp(10px,1.7vw,15px)/clamp(11px,2.1vw,20px) "Baloo Bhaijaan 2";animation:bob .8s ease-in-out infinite alternate;z-index:2}
+.st.done::after{content:"✓";background:var(--teal);animation:none}
+.st.done .ic{filter:grayscale(.6);opacity:.7}
+.st.near .ic{transform:scale(1.25) rotate(-6deg)}
+@keyframes bob{to{transform:translateY(-6px) scale(1.1)}}
+.table{position:absolute;height:calc(100%/9*.56);background:light-dark(#fff,#e9e6ff);border:3px solid var(--line);border-radius:12px;box-shadow:0 5px 0 light-dark(#b98d5a,#141933);display:flex;justify-content:space-around;align-items:center;font-size:clamp(10px,2vw,20px)}
+.plant span{font-size:clamp(16px,3.4vw,30px)}
+.npc{transition:left 1.1s ease-in-out,top 1.1s ease-in-out;z-index:2;pointer-events:none}
+.npc span{font-size:clamp(16px,3.6vw,32px);animation:wb .5s ease-in-out infinite alternate}
+#hero{transition:left .13s linear,top .13s linear;z-index:5}
+#hero .ic{font-size:clamp(22px,4.8vw,44px);line-height:1;filter:drop-shadow(2px 3px 0 #1d234066)}
+#hero.walk .ic{animation:wb .13s}
+#hero.flip .ic{transform:scaleX(-1)}
+@keyframes wb{50%{translate:0 -4px}}
+#hero .name{position:absolute;top:-8px;font:800 clamp(7px,1.4vw,11px) "Baloo Bhaijaan 2";color:#1d2340;background:var(--sun);border:2px solid var(--line);padding:0 6px;border-radius:8px;white-space:nowrap;direction:rtl}
+.bubble{position:absolute;z-index:6;transform:translate(-30%,-110%);background:#fff;color:#1d2340;border:3px solid var(--line);border-radius:14px;padding:3px 10px;font:700 clamp(10px,1.7vw,14px) Tajawal;white-space:nowrap;direction:rtl;opacity:0;transition:opacity .25s;pointer-events:none}
+.bubble.on{opacity:1}
+.hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%) translateY(12px);background:var(--line);color:#fff;padding:6px 16px;border-radius:12px;font:700 14px Tajawal;direction:rtl;z-index:7;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
+.hint.on{opacity:1;transform:translateX(-50%)}
+</style>
+<main class="wrap">
+  <div class="board" id="board">
+    <div class="t" id="hero"><span class="name">عبد الرحمن</span><span class="ic">🧑‍💼</span></div>
+    <div class="bubble" id="bubble"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+</main>
+
+<style>
+.ctl{max-width:900px;margin:auto;padding:18px 14px 30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
+.pad{direction:ltr;display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:7px}
+.pad button,.act{border:3px solid var(--line);border-radius:16px;background:var(--sky);color:#1d2340;font-size:22px;box-shadow:4px 4px 0 var(--line);transition:transform .06s,box-shadow .06s}
+.pad button:active,.act:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.act{background:var(--coral);color:#fff;height:72px;padding:0 30px;font:800 22px "Baloo Bhaijaan 2"}
+.keys{color:var(--mut);font-size:14px;flex-basis:100%;text-align:center;margin:0}
+kbd{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:0 6px;font:700 12px Tajawal}
+</style>
+<section class="ctl">
+  <div class="pad" aria-label="التحكم">
+    <button class="u" data-d="0,-1" aria-label="فوق">▲</button>
+    <button class="l" data-d="-1,0" aria-label="يسار">◀</button>
+    <button class="d" data-d="0,1" aria-label="تحت">▼</button>
+    <button class="r" data-d="1,0" aria-label="يمين">▶</button>
+  </div>
+  <button class="act" id="act">🔎 افحص!</button>
+  <p class="keys">الحركة: <kbd>الأسهم</kbd> أو <kbd>WASD</kbd> — الفحص: <kbd>مسافة</kbd> أو <kbd>Enter</kbd> — أو اصطدم بأي ركن عليه علامة «!»</p>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:#0d1026b3;display:none;place-items:center;padding:16px;z-index:20;backdrop-filter:blur(3px)}
+.ov.on{display:grid}
+.card{position:relative;background:var(--card);color:var(--ink);border:4px solid var(--line);border-radius:24px;max-width:540px;width:100%;padding:24px;box-shadow:8px 8px 0 var(--line);animation:pop .3s cubic-bezier(.3,1.6,.5,1);max-height:92vh;overflow:auto}
+@keyframes pop{from{transform:scale(.7) rotate(-4deg);opacity:0}}
+.card h2{margin:0 0 4px;font:800 26px/1.2 "Baloo Bhaijaan 2"}
+.tag{display:inline-block;background:var(--sun);color:#1d2340;border:2px solid var(--line);border-radius:8px;padding:0 8px;font-weight:700;font-size:13px}
+.scene{display:flex;gap:12px;align-items:flex-start;margin:14px 0;background:color-mix(in srgb,var(--sky) 22%,var(--card));border:3px solid var(--line);border-radius:16px;padding:12px 14px}
+.scene .big{font-size:42px;line-height:1;flex:none}
+.scene p{margin:0;font-size:17px}
+.q{font:800 18px "Baloo Bhaijaan 2";margin:14px 0 8px}
+.opts{display:grid;gap:9px}
+.opts button{text-align:start;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 14px;min-height:48px;font-weight:700;box-shadow:3px 3px 0 var(--line);transition:transform .08s}
+.opts button:hover:not(:disabled){background:color-mix(in srgb,var(--sun) 35%,var(--card));transform:translate(-1px,-1px)}
+.opts button.ok{background:var(--teal);color:#fff}
+.opts button.no{background:var(--coral);color:#fff;animation:shake .35s}
+.opts button:disabled{cursor:default}
+@keyframes shake{25%{translate:-6px}75%{translate:6px}}
+.fb{margin:12px 0 0;display:none;font-size:16px}
+.fb.on{display:block}
+.go{margin-top:14px;width:100%;border:3px solid var(--line);border-radius:14px;background:var(--sun);color:#1d2340;padding:12px;font:800 19px "Baloo Bhaijaan 2";box-shadow:4px 4px 0 var(--line);display:none}
+.go.on{display:block}
+.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.list{margin:10px 0 0;padding:0 18px}
+.list li{margin:3px 0}
+.rank{font:800 30px "Baloo Bhaijaan 2";color:var(--coral);margin:4px 0}
+.hero-big{font-size:72px;text-align:center;line-height:1;animation:wb .6s ease-in-out infinite alternate}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+<div class="ov on" id="ov" role="dialog" aria-modal="true"><div class="card" id="card">
+  <div class="hero-big">🧑‍💼</div>
+  <h2 style="text-align:center">أهلًا، أنا عبد الرحمن! 👋</h2>
+  <p>توظفت جديد في شركة «الأفق»، وأحس إن فيه أشياء غريبة تصير هنا… 🤔</p>
+  <div class="scene"><span class="big">🎯</span><p>مهمتك: تجوّل معي في الشركة، واكتشف <b>9 صور للفساد</b> مخبّأة في الأركان، وحدّد نوع كل وحدة. كل إجابة صح ترفع مؤشر نزاهة الشركة!</p></div>
+  <button class="go on" id="start">يلا نبدأ المهمة 🚀</button>
+</div></div>
+
+<script>
+{
+const COLS=13,ROWS=9;
+const S=[
+ {id:'board',x:6,y:1,ic:'📌',lb:'لوحة الإعلانات',who:'📄',area:'الممر الرئيسي',
+  scene:'إعلان وظيفة «مدير مشروع» بشروط غريبة: خريج 2024، من سكان حي النخيل، ويهوى الصقور… والكل يعرف إنها مفصّلة على ولد أخت المدير!',
+  type:'الواسطة والمحسوبية',opts:['الرشوة','الواسطة والمحسوبية','تسريب البيانات'],
+  why:'تفصيل شروط الوظيفة على شخص بسبب قرابته يحرم الأكفأ من فرصة عادلة.'},
+ {id:'coffee',x:2,y:2,ic:'☕',lb:'ركن القهوة',who:'🗣️',area:'استراحة الموظفين',
+  scene:'سمع عبد الرحمن زميل يقول: «معاملتي واقفة شهرين، عطيت الموظف هدية بسيطة… وخلصت باليوم نفسه!» 😏',
+  type:'الرشوة',opts:['تضارب المصالح','الاختلاس','الرشوة'],
+  why:'أي مقابل يُقدَّم لتسريع معاملة أو تجاوز النظام رشوة، حتى لو سمّوه «هدية».'},
+ {id:'server',x:11,y:2,ic:'🖥️',lb:'غرفة الأنظمة',who:'⚠️',area:'تقنية المعلومات',
+  scene:'في سجلات النظام (Logs): حساب مشرف عدّل أرصدة عملاء الساعة 3 الفجر، وبعدها انحذفت سجلات الدخول كلها!',
+  type:'إساءة استخدام الصلاحيات التقنية',opts:['إساءة استخدام الصلاحيات التقنية','الواسطة والمحسوبية','هدر الموارد'],
+  why:'استغلال صلاحيات النظام للتلاعب بالبيانات وإخفاء الأثر فساد تقني خطير.'},
+ {id:'finance',x:1,y:5,ic:'💰',lb:'المالية',who:'🧾',area:'الإدارة المالية',
+  scene:'نفس الفاتورة رقم 1187 انصرفت مرتين لنفس المورد، والمبلغ الزايد تحوّل لحساب موظف في القسم.',
+  type:'الاختلاس',opts:['الرشوة','الاختلاس','تضارب المصالح'],
+  why:'استيلاء الموظف على أموال مؤتمن عليها هو اختلاس.'},
+ {id:'manager',x:11,y:6,ic:'👔',lb:'مكتب المدير',who:'📞',area:'الإدارة العليا',
+  scene:'من ورا الباب: «لا تشيل هم يا أبو فهد، العقد لشركتك… بس ارفع السعر شوي». والشركة ملك أخو المدير!',
+  type:'تضارب المصالح',opts:['تضارب المصالح','تسريب البيانات','الموظفون الوهميون والتزوير'],
+  why:'لما يقرر المسؤول في أمر له فيه مصلحة شخصية أو عائلية، تضيع مصلحة الشركة.'},
+ {id:'car',x:3,y:7,ic:'🚗',lb:'موقف الشركة',who:'🏖️',area:'الموقف',
+  scene:'سيارة الشركة مسجّل عليها «مهمة عمل»… بس صورها في سناب موظف وهو طالع فيها رحلة مع أهله نهاية الأسبوع!',
+  type:'استغلال موارد الشركة',opts:['الرشوة','استغلال موارد الشركة','التلاعب بالمناقصات'],
+  why:'استخدام ممتلكات الجهة ووقودها لأغراض شخصية هدر واستغلال للمال العام أو الخاص.'},
+ {id:'hr',x:7,y:3,ic:'🗂️',lb:'الموارد البشرية',who:'👻',area:'الموارد البشرية',
+  scene:'في كشف الرواتب 4 موظفين ما لهم أي بصمة حضور ولا أحد يعرفهم، ورواتبهم كلها تروح لنفس الحساب البنكي!',
+  type:'الموظفون الوهميون والتزوير',opts:['الواسطة والمحسوبية','الموظفون الوهميون والتزوير','الرشوة'],
+  why:'تسجيل أسماء غير موجودة لصرف رواتبها تزوير ونهب للأموال.'},
+ {id:'printer',x:5,y:5,ic:'🖨️',lb:'الطابعة',who:'🔒',area:'غرفة الطباعة',
+  scene:'أحد نسي ملف مطبوع «بيانات العملاء – سري» ومعه ورقة: «للمشتري: 500 ريال لكل 1000 رقم».',
+  type:'تسريب وبيع البيانات',opts:['هدر الموارد','الاختلاس','تسريب وبيع البيانات'],
+  why:'بيع بيانات العملاء خيانة للأمانة وانتهاك للخصوصية والأنظمة.'},
+ {id:'proc',x:10,y:4,ic:'📦',lb:'المشتريات',who:'📧',area:'المشتريات',
+  scene:'ثلاث عروض أسعار «منافسة» لمناقصة وحدة… كلها من نفس الإيميل، بنفس الخط ونفس الأخطاء الإملائية! 🤦',
+  type:'التلاعب بالمناقصات',opts:['التلاعب بالمناقصات','تضارب المصالح','الرشوة'],
+  why:'العروض الصورية تخدع لجنة الترسية وتلغي المنافسة العادلة.'}
+];
+const ZONES=[[0,0,4,3,'#ffd6d1','الممر والاستقبال'],[4,0,5,2,'#d6f2ff','الاستراحة'],[9,0,4,3,'#dcd6ff','تقنية المعلومات'],[0,3,2,3,'#d4f5e9','المالية'],[11,3,2,6,'#fff0c2','الإدارة'],[0,6,11,3,'#e8f6d8','الخدمات المساندة']];
+const TABLES=[[3,4],[8,2],[7,6]];const DESKS=TABLES.flatMap(([x,y])=>[[x,y],[x+1,y]]);
+const PLANTS=[[5,2],[9,7],[12,4]];
+const THOUGHTS=['هممم… 🤔','وش القصة هنا؟','لازم أدوّر أكثر 🔍','المكتب هادي زيادة…','فيه شي غلط 👀'];
+const $=id=>document.getElementById(id);
+const board=$('board'),hero=$('hero'),hint=$('hint'),ov=$('ov'),card=$('card'),bubble=$('bubble');
+const P=(x,y)=>`left:${x*100/COLS}%;top:${y*100/ROWS}%`;
+const block=new Map();
+let html='';
+html+=`<div class="wall">${[2.3,4.6,8.1,10.4].map(x=>`<i style="left:${x*100/COLS}%"></i>`).join('')}</div>`;
+html+=`<div class="rug" style="left:${2.6*100/COLS}%;top:${2.6*100/ROWS}%;width:${7.6*100/COLS}%;height:${4.2*100/ROWS}%"></div>`;
+TABLES.forEach(([x,y])=>{html+=`<div class="table" style="left:${(x+.08)*100/COLS}%;top:${(y+.22)*100/ROWS}%;width:${1.84*100/COLS}%"><span>💻</span><span>📎</span><span>💻</span></div>`});
+DESKS.forEach(([x,y])=>block.set(x+','+y,1));
+PLANTS.forEach(([x,y])=>{html+=`<div class="t plant" style="${P(x,y)}"><span>🪴</span></div>`;block.set(x+','+y,1)});
+S.forEach(s=>{html+=`<div class="t st" id="s-${s.id}" style="${P(s.x,s.y)}"><span class="ic">${s.ic}</span><span class="lb">${s.lb}</span></div>`;block.set(s.x+','+s.y,s)});
+board.insertAdjacentHTML('afterbegin',html);
+$('total').textContent=S.length;
+
+/* NPCs: زملاء يتمشّون للزينة */
+const npcs=[{e:'👩‍💼',x:5,y:3},{e:'👨‍🔧',x:9,y:5},{e:'🧕',x:4,y:7}].map(n=>{const d=document.createElement('div');d.className='t npc';d.innerHTML=`<span>${n.e}</span>`;d.style.cssText=P(n.x,n.y);board.appendChild(d);n.el=d;return n});
+setInterval(()=>npcs.forEach(n=>{const opts=[[0,1],[0,-1],[1,0],[-1,0]].map(([a,b])=>[n.x+a,n.y+b]).filter(([x,y])=>x>0&&y>0&&x<COLS-1&&y<ROWS-1&&!block.has(x+','+y));if(!opts.length)return;[n.x,n.y]=opts[Math.random()*opts.length|0];n.el.style.left=n.x*100/COLS+'%';n.el.style.top=n.y*100/ROWS+'%'}),1300);
+
+let hx=6,hy=4,score=0,streak=0,best=0,open=true,t0=0,timer=null,sound=true,ac=null;const done=new Set();
+const place=()=>{hero.style.cssText=P(hx,hy);bubble.style.left=(hx+.5)*100/COLS+'%';bubble.style.top=hy*100/ROWS+'%'};
+place();
+
+function beep(f,d=.09,type='square',v=.05){if(!sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const tune=(ns,gap=90)=>ns.forEach((n,i)=>setTimeout(()=>beep(n,.14,'triangle',.08),i*gap));
+function say(t,ms=1800){bubble.textContent=t;bubble.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>bubble.classList.remove('on'),ms)}
+function confetti(n=40){const cs=['#ff6b5b','#ffc531','#14b3a3','#5bc0f8','#fff'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%5];c.style.animationDuration=1.4+Math.random()*1.6+'s';c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+function bump(id){const e=$(id);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function updHud(){$('found').textContent=done.size;$('score').textContent=score;$('streak').textContent=streak;const p=Math.round(done.size/S.length*100);$('bar').style.width=p+'%';$('pct').textContent=p+'%'}
+
+function nearby(){for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]]){const b=block.get((hx+dx)+','+(hy+dy));if(b&&b.id&&!done.has(b.id))return b}return null}
+function refresh(){
+  document.querySelectorAll('.st').forEach(e=>e.classList.remove('near'));
+  const n=nearby();
+  if(n){$('s-'+n.id).classList.add('near');hint.textContent='🔎 اضغط «افحص!» — '+n.lb;hint.classList.add('on')}
+  else hint.classList.remove('on');
+}
+let steps=0;
+function move(dx,dy){
+  if(open)return;
+  if(dx)hero.classList.toggle('flip',dx>0);
+  const nx=hx+dx,ny=hy+dy;
+  if(nx<0||ny<0||nx>=COLS||ny>=ROWS){beep(120,.06);return}
+  const b=block.get(nx+','+ny);
+  if(b){if(b.id&&!done.has(b.id))show(b);else beep(140,.05);return}
+  hx=nx;hy=ny;place();beep(520+Math.random()*80,.03,'square',.02);
+  hero.classList.remove('walk');void hero.offsetWidth;hero.classList.add('walk');
+  if(++steps%14===0)say(THOUGHTS[Math.random()*THOUGHTS.length|0]);
+  refresh();
+}
+function act(){if(open)return;const n=nearby();if(n)show(n);else say('ما فيه شي هنا… قرّب من علامة «!»')}
+
+function show(s){
+  open=true;let tries=0;tune([660,880]);
+  card.innerHTML=`<span class="tag">📍 ${s.area}</span><h2>${s.ic} ${s.lb}</h2>
+   <div class="scene"><span class="big">${s.who}</span><p>${s.scene}</p></div>
+   <p class="q">🕵️ برأيك، أي نوع من الفساد هذا؟</p>
+   <div class="opts">${s.opts.map(o=>`<button>${o}</button>`).join('')}</div>
+   <p class="fb" id="fb"></p><button class="go" id="go">أكمل الجولة ←</button>`;
+  ov.classList.add('on');
+  card.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    if(b.textContent===s.type){
+      b.classList.add('ok');card.querySelectorAll('.opts button').forEach(x=>x.disabled=true);
+      streak=tries===0?streak+1:0;best=Math.max(best,streak);
+      const pts=(tries===0?10:5)+(streak>=3?5:0);score+=pts;
+      $('fb').innerHTML=`<b>🎉 صح! +${pts}${streak>=3?' (مكافأة سلسلة 🔥)':''}</b><br>${s.why}`;$('fb').classList.add('on');
+      done.add(s.id);$('s-'+s.id).classList.add('done');updHud();bump('ps');bump('pf');
+      tune([523,659,784,1047]);confetti(28);
+      $('go').classList.add('on');$('go').focus();
+    }else{
+      tries++;streak=0;updHud();b.classList.add('no');b.disabled=true;beep(180,.25,'sawtooth',.05);
+      $('fb').innerHTML='😅 مو هذا… فكّر مرة ثانية!';$('fb').classList.add('on');
+    }
+  });
+  $('go').onclick=close;
+  card.querySelector('.opts button').focus();
+}
+function close(){
+  ov.classList.remove('on');open=false;refresh();
+  if(done.size===S.length)setTimeout(end,300);
+  else say(['ممتاز! نكمل 💪','واحد زيادة! 🔥','باقي '+(S.length-done.size)+' 👀'][done.size%3]);
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function end(){
+  open=true;clearInterval(timer);const secs=Math.round((Date.now()-t0)/1000);
+  const max=S.length*15;
+  const rank=score>=S.length*12?'🏆 بطل النزاهة':score>=S.length*8?'🥈 محقق محترف':'🥉 محقق مبتدئ';
+  card.innerHTML=`<div class="hero-big">🦸</div><h2 style="text-align:center">انتهت المهمة يا عبد الرحمن!</h2>
+   <p class="rank" style="text-align:center">${rank}</p>
+   <p style="text-align:center">⭐ ${score} نقطة · 🔥 أطول سلسلة ${best} · ⏱️ ${fmt(secs)}</p>
+   <ul class="list">${S.map(s=>`<li>${s.ic} ${s.lb}: <b>${s.type}</b></li>`).join('')}</ul>
+   <div class="scene"><span class="big">📣</span><p>الخطوة الصحيحة: لا تسكت، وثّق اللي شفته، وبلّغ عبر القنوات الرسمية مثل «نزاهة» أو قسم الالتزام في جهتك.</p></div>
+   <button class="go on" id="again">العب مرة ثانية 🔄</button>`;
+  ov.classList.add('on');tune([523,659,784,1047,1319],120);confetti(120);
+  $('again').onclick=()=>{done.clear();score=0;streak=0;best=0;steps=0;updHud();
+    document.querySelectorAll('.st').forEach(e=>e.classList.remove('done'));hx=6;hy=4;place();ov.classList.remove('on');begin()};
+}
+function begin(){open=false;t0=Date.now();clearInterval(timer);timer=setInterval(()=>$('time').textContent=fmt(Math.round((Date.now()-t0)/1000)),1000);$('time').textContent='0:00';refresh();say('يلا نبدأ! 🔍',1500)}
+$('start').onclick=()=>{ov.classList.remove('on');tune([440,660,880]);begin()};
+
+const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+addEventListener('keydown',e=>{
+  if(open){if(e.key==='Escape'&&$('go')?.classList.contains('on'))close();return}
+  if(K[e.key]){e.preventDefault();move(...K[e.key])}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();act()}
+});
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>move(...b.dataset.d.split(',').map(Number)));
+$('act').onclick=act;
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'🔊':'🔇'};
+board.addEventListener('click',e=>{const t=e.target.closest('.st');if(!t||open)return;const s=S.find(x=>'s-'+x.id===t.id);if(!s||done.has(s.id))return;if(Math.abs(s.x-hx)+Math.abs(s.y-hy)===1)show(s);else say('لازم أقرّب أكثر 🚶')});
+updHud();
+}
+</script>
+</body>
+</html>
